@@ -8,6 +8,7 @@ from sqlalchemy.exc import SQLAlchemyError, IntegrityError
 
 from .database import engine
 from .schemas import EnrollmentCreate, CapacityUpdate
+from .section_filters import normalize_course_code
 
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -94,9 +95,11 @@ def list_sections(
 
     if available_only:
         conditions.append("section.remaining > 0")
-    if course_code is not None:
+    # Buổi 7 (AC3): trim + upper; chuỗi toàn khoảng trắng nghĩa là không lọc.
+    code = normalize_course_code(course_code)
+    if code:
         conditions.append("section.course_code = :course_code")
-        parameters["course_code"] = course_code.upper()
+        parameters["course_code"] = code
     if q is not None:
         keyword = q.strip().lower()
         if not keyword:
