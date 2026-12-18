@@ -30,7 +30,7 @@ CREATE TABLE lecturers (
     name VARCHAR(100) NOT NULL 
 );
 
-REATE TABLE class_sections ( 
+CREATE TABLE class_sections ( 
     id VARCHAR(20) NOT NULL PRIMARY KEY, 
     course_code VARCHAR(10) NOT NULL 
         REFERENCES courses(code), 
